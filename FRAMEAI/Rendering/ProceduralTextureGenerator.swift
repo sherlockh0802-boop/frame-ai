@@ -97,6 +97,6 @@ struct SeededGenerator {
     init(seed: UInt64) { state = seed }
     mutating func next(max: Int) -> Int {
         state = state &* 6364136223846793005 &+ 1442695040888963407
-        return Int((state >> 33) % UInt64(max(1, max)))
+        return Int((state >> 33) % UInt64(Swift.max(1, max)))
     }
 }
