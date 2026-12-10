@@ -23,21 +23,28 @@ enum SecureStorageManager {
 
     // MARK: - Key management
 
+    private static var cachedKey: SymmetricKey?
+
     /// Returns the storage key, creating and persisting it on first use.
     static func storageKey() throws -> SymmetricKey {
+        if let cachedKey { return cachedKey }
         if let stored = KeychainStore.read(service: service, account: keyAccount),
            let data = Data(base64Encoded: stored), data.count == 32 {
-            return SymmetricKey(data: data)
+            let key = SymmetricKey(data: data)
+            cachedKey = key
+            return key
         }
         let key = SymmetricKey(size: .bits256)
         let raw = key.withUnsafeBytes { Data($0) }
         KeychainStore.write(raw.base64EncodedString(), service: service, account: keyAccount)
+        cachedKey = key
         return key
     }
 
     /// Destroys the storage key. After this, every encrypted file in the app
     /// sandbox is permanently unreadable — used only by full account erasure.
     static func destroyKey() {
+        cachedKey = nil
         KeychainStore.delete(service: service, account: keyAccount)
     }
 
