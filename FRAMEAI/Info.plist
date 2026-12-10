@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  FRAME AI — required usage descriptions.
+  In a modern Xcode project these keys live in the target's Info tab
+  (or in this file if the project uses a custom Info.plist). Add both keys
+  with exactly these values before running on a device: iOS terminates the
+  app on camera/photo access without them.
+-->
+<plist version="1.0">
+<dict>
+	<key>NSCameraUsageDescription</key>
+	<string>顔写真を撮影して、メガネの試着プレビューと顔分析に使用します。写真は端末内にのみ保存され、外部に送信されることはありません。</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>顔写真を選んで、メガネの試着プレビューと顔分析に使用します。写真は端末内にのみ保存され、外部に送信されることはありません。</string>
+</dict>
+</plist>
