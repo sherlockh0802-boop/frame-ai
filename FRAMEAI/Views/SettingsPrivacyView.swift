@@ -133,7 +133,7 @@ struct SettingsPrivacyView: View {
                     Spacer()
                     Text(profile.isGuest ? "ゲスト利用中" : "アカウント連携済み")
                         .font(.subheadline.bold())
-                        .foregroundStyle(profile.isGuest ? .secondary : .green)
+                        .foregroundStyle(profile.isGuest ? Color.secondary : Color.green)
                 }
                 if profile.isGuest {
                     SignInWithAppleView { appleUserId in
