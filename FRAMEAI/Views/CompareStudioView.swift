@@ -216,6 +216,7 @@ struct CompareStudioView: View {
         }
     }
 
+    @ViewBuilder
     private func specRow(_ title: String, _ leftValue: String, _ rightValue: String, bold: Bool = false) -> some View {
         HStack(alignment: .top, spacing: 8) {
             Text(title).font(.caption.bold()).frame(width: 86, alignment: .leading)
