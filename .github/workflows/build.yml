@@ -23,7 +23,7 @@ jobs:
           xcodebuild test \
             -project FRAMEAI.xcodeproj \
             -scheme FRAMEAI \
-            -destination 'platform=iOS Simulator,name=iPhone 15,OS=latest' \
+            -destination 'platform=iOS Simulator,name=iPhone 16,OS=latest' \
             CODE_SIGNING_ALLOWED=NO
       # On failure, the full xcodebuild output is in the job log above —
       # copy the error lines and send them to Muse for fixes.
